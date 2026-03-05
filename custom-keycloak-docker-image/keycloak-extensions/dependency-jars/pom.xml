@@ -21,7 +21,7 @@
     <dependencies>
         <dependency>
             <groupId>com.geotab.keycloak</groupId>
-            <artifactId>custom-keycloak-event-logger</artifactId>
+            <artifactId>custom-keycloak-privacy-zone-grant-type</artifactId>
             <version>${project.parent.version}</version>
         </dependency>
     </dependencies>

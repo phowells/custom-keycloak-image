@@ -1,0 +1,9 @@
+---
+clients:
+  - realmName: "app-realm"
+    clientId: "token-exchanger"
+    clientSecret: "password"
+    grantTypes:
+      clientCredentials:
+        enabled: true
+    enabled: true

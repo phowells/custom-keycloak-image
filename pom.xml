@@ -15,16 +15,15 @@
         <module>custom-keycloak-docker-image</module>
         <module>custom-keycloak-event-logger</module>
         <module>custom-keycloak-external-integration-tests</module>
-        <module>custom-keycloak-google-iap-jwt-authenticator</module>
+        <!--module>custom-keycloak-google-iap-jwt-authenticator</module-->
         <module>custom-keycloak-integration-tests</module>
+        <module>custom-keycloak-privacy-zone-grant-type</module>
         <module>custom-keycloak-saml2-bearer-authenticator</module>
         <module>custom-keycloak-theme-provider</module>
         <module>custom-keycloak-themes-docker-image</module>
         <module>custom-keycloak-trusted-first-broker-login-authenticator</module>
         <module>custom-keycloak-username-identity-provider-redirect</module>
         <module>external-secrets-helm</module>
-        <module>gke-topology-helper-docker-image</module>
-        <module>gke-topology-helper</module>
         <module>keycloak-helm</module>
         <module>managed-certificate-helm</module>
         <module>namespace-helm</module>
@@ -36,7 +35,7 @@
         <maven.compiler.target>17</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
-        <org.keycloak.version>24.0.3</org.keycloak.version>
+        <org.keycloak.version>26.5.3</org.keycloak.version>
 
         <gcp.project.id>keycloak-infinispan-poc</gcp.project.id>
         <gcp.region.name>us-west1</gcp.region.name>

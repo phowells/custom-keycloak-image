@@ -15,19 +15,46 @@
         <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>17</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <testcontainers.version>1.19.3</testcontainers.version>
+        <testcontainers.version>1.21.4</testcontainers.version>
         <junit.jupiter.version>5.9.1</junit.jupiter.version>
         <junit.platform.version>1.9.1</junit.platform.version>
     </properties>
 
     <dependencies>
+
+        <dependency>
+            <groupId>org.keycloak</groupId>
+            <artifactId>keycloak-admin-client</artifactId>
+            <version>26.0.8</version> 
+            <scope>test</scope>     
+        </dependency>
+
         <!-- Keycloak extension dependencies use the default 'compile' scope -->
         <dependency>
             <groupId>com.paulhowells.keycloak</groupId>
-            <artifactId>custom-keycloak-event-logger</artifactId>
+            <artifactId>custom-keycloak-privacy-zone-grant-type</artifactId>
             <version>${project.parent.version}</version>
         </dependency>
-        <!-- Test dependencies use the 'test' scope -->
+<!-- <dependency>
+    <groupId>io.jsonwebtoken</groupId>
+    <artifactId>jjwt-api</artifactId>
+    <version>0.12.6</version> 
+            <scope>test</scope>
+</dependency>
+
+<dependency>
+    <groupId>io.jsonwebtoken</groupId>
+    <artifactId>jjwt-impl</artifactId>
+    <version>0.12.6</version>
+            <scope>test</scope>
+</dependency>
+
+<dependency>
+    <groupId>io.jsonwebtoken</groupId>
+    <artifactId>jjwt-jackson</artifactId>
+    <version>0.12.6</version>
+            <scope>test</scope>
+</dependency> -->
         <dependency>
             <groupId>com.paulhowells.keycloak</groupId>
             <artifactId>custom-keycloak-configurer</artifactId>

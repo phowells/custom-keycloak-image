@@ -50,6 +50,7 @@ build/
 /namespace-helm/helm/
 /custom-infinispan-docker-image/libs/
 /custom-keycloak-configurer/target/
+/custom-keycloak-privacy-zone-grant-type/target/
 /custom-keycloak-configurer-docker-image/libs/
 /custom-keycloak-configurer-docker-image/bin/
 /gke-topology-helper-docker-image/bin/

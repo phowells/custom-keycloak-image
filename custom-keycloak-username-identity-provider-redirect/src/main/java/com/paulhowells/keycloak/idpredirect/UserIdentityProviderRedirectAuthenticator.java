@@ -53,7 +53,18 @@ public class UserIdentityProviderRedirectAuthenticator implements Authenticator 
             String accessCode = new ClientSessionCode<>(context.getSession(), context.getRealm(), context.getAuthenticationSession()).getOrGenerateCode();
             String clientId = context.getAuthenticationSession().getClient().getClientId();
             String tabId = context.getAuthenticationSession().getTabId();
-            URI location = Urls.identityProviderAuthnRequest(context.getUriInfo().getBaseUri(), providerId, context.getRealm().getName(), accessCode, clientId, tabId);
+            // URI baseURI, String providerAlias, String realmName
+            // URI baseUri, String providerAlias, String realmName, String accessCode, String clientId, String tabId, String clientData, String loginHint
+            URI location = Urls.identityProviderAuthnRequest(
+                context.getUriInfo().getBaseUri(), 
+                providerId, 
+                context.getRealm().getName(), 
+                accessCode, 
+                clientId, 
+                tabId,
+                null,
+                null
+            );
             Response response = Response.seeOther(location)
                     .build();
             // will forward the request to the IDP with prompt=none if the IDP accepts forwards with prompt=none.

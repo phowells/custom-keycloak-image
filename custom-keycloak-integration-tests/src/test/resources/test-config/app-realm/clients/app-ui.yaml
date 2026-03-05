@@ -1,0 +1,14 @@
+---
+clients:
+  - realmName: "app-realm"
+    clientId: "app-ui"
+    clientSecret: "password"
+    grantTypes:
+      password:
+        enabled: true
+    enabled: true
+    scopes:
+      basic:
+        type: "default"
+      app-api-aud:
+        type: "optional"

@@ -2,7 +2,6 @@ package com.paulhowells.keycloak;
 
 
 import com.paulhowells.keycloak.configurer.KeycloakConfigurer;
-import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -22,12 +21,16 @@ public abstract class BaseKeycloakTest {
     static final List<String> keycloakLogs = new ArrayList<>();
 
     static KeycloakContainer container = new KeycloakContainer()
-        .withLogConsumer(outputFrame -> keycloakLogs.add(outputFrame.getUtf8String()));
+        .withLogConsumer(outputFrame -> { 
+            keycloakLogs.add(outputFrame.getUtf8String());
+            logger.debug("KEYCLOAK: "+outputFrame.getUtf8String());
+            }
+        );
 
     static {
         container.addEnv("KC_HEALTH_ENABLED", "true");
         container.addEnv("KC_METRICS_ENABLED", "true");
-        container.addEnv("KC_LOG_LEVEL", "WARN,org.keycloak.events:DEBUG");
+        container.addEnv("KC_LOG_LEVEL", "WARN,org.keycloak.events:DEBUG,com.paulhowells:DEBUG");
         container.addEnv("KEYCLOAK_ADMIN", KEYCLOAK_ADMIN_USERNAME);
         container.addEnv("KEYCLOAK_ADMIN_PASSWORD", KEYCLOAK_ADMIN_PASSWORD);
     }

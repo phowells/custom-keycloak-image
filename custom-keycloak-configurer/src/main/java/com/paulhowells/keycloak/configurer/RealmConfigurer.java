@@ -315,10 +315,11 @@ public class RealmConfigurer {
         realm = keycloakRestApi.getRealmByName(realmDefinition.getRealmName());
 
         // Do the events first so we can see the events in the logs ASAP
-        eventSettingsConfigurer.updateEventSettings(
-                realm,
-                realmDefinition.getEventSettings()
-        );
+        // TODO This is causing an error with Keycloak 26 because it seems to validate the email settings as part of the update
+        // eventSettingsConfigurer.updateEventSettings(
+        //         realm,
+        //         realmDefinition.getEventSettings()
+        // );
 
         generalSettingsConfigurer.updateGeneralSettings(
                 realm,

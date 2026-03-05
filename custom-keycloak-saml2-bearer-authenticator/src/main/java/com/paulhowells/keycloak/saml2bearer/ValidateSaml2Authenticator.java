@@ -7,7 +7,7 @@ import org.jboss.logging.Logger;
 import org.keycloak.authentication.AuthenticationFlowContext;
 import org.keycloak.authentication.AuthenticationFlowError;
 import org.keycloak.authentication.Authenticator;
-import org.keycloak.broker.provider.IdentityProvider;
+import org.keycloak.broker.provider.UserAuthenticationIdentityProvider;
 import org.keycloak.broker.saml.SAMLEndpoint;
 import org.keycloak.broker.saml.SAMLIdentityProvider;
 import org.keycloak.broker.saml.SAMLIdentityProviderConfig;
@@ -140,7 +140,7 @@ public class ValidateSaml2Authenticator implements Authenticator {
                 KeycloakSession session,
                 SAMLIdentityProvider provider,
                 SAMLIdentityProviderConfig config,
-                IdentityProvider.AuthenticationCallback callback,
+                UserAuthenticationIdentityProvider.AuthenticationCallback callback,
                 DestinationValidator destinationValidator
         ) {
             super(session, provider, config, callback, destinationValidator);

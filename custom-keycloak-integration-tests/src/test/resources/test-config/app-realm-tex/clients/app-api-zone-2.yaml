@@ -1,0 +1,9 @@
+---
+clients:
+  - realmName: "app-realm-tex"
+    clientId: "app-api-zone-2"
+    clientSecret: "password"
+    grantTypes:
+      clientCredentials:
+        enabled: true
+    enabled: true

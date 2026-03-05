@@ -48,11 +48,11 @@
             <version>${project.parent.version}</version>
         </dependency>
 
-        <dependency>
+        <!--dependency>
             <groupId>com.paulhowells.keycloak</groupId>
             <artifactId>custom-keycloak-google-iap-jwt-authenticator</artifactId>
             <version>${project.parent.version}</version>
-        </dependency>
+        </dependency-->
     </dependencies>
 
     <build>
@@ -88,35 +88,6 @@
                             <overWriteReleases>false</overWriteReleases>
                             <overWriteSnapshots>false</overWriteSnapshots>
                             <overWriteIfNewer>true</overWriteIfNewer>
-                        </configuration>
-                    </execution>
-                </executions>
-            </plugin>
-            <plugin>
-                <groupId>org.codehaus.mojo</groupId>
-                <artifactId>exec-maven-plugin</artifactId>
-                <version>3.1.1</version>
-                <executions>
-                    <!--
-                      Create new docker image using Dockerfile which must be present in current working directory.
-                      Tag the image using maven project version information.
-                    -->
-                    <execution>
-                        <id>docker-build</id>
-                        <phase>install</phase>
-                        <goals>
-                            <goal>exec</goal>
-                        </goals>
-                        <configuration>
-                            <executable>gcloud</executable>
-                            <workingDirectory>${project.basedir}</workingDirectory>
-                            <arguments>
-                                <argument>builds</argument>
-                                <argument>submit</argument>
-                                <argument>--tag</argument>
-                                <argument>${gcp.keycloak.image.tag}</argument>
-                                <argument>.</argument>
-                            </arguments>
                         </configuration>
                     </execution>
                 </executions>

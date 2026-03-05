@@ -1,0 +1,14 @@
+---
+clients:
+  - realmName: "app-realm-tex"
+    clientId: "app-ui-zone-1"
+    clientSecret: "password"
+    grantTypes:
+      password:
+        enabled: true
+    enabled: true
+    scopes:
+      basic:
+        type: "default"
+      app-api-zone-1-aud:
+        type: "optional"
